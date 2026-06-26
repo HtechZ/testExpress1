@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="google-signin-client_id" content="426539991555-3nifun8ft4l01bk7ra7ev9i83k40nvbd.apps.googleusercontent.com">
+    <title>Click Button</title>
+    <script src="https://apis.google.com/js/platform.js" async defer></script>
+    <script src="script.js"></script>
+    <script src="app.js"></script>
+</head>
+<body>
+<button id="myBtn">Click me</button>
+<p id="message" style="display:none;">Hello! You clicked the button.</p>
+<div class="g-signin2" data-onsuccess="onSignIn"></div>
+<a href="#" onclick="signOut();">Sign out</a>
+
+<script>
+    const btn = document.getElementById('myBtn');
+    const message = document.getElementById('message');
+
+    btn.addEventListener('click', () => {
+        message.style.display = 'block';
+    });
+    function signOut() {
+        var auth2 = gapi.auth2.getAuthInstance();
+        auth2.signOut().then(function () {
+            console.log('User signed out.');
+        });
+    }
+</script>
+</body>
+</html>
